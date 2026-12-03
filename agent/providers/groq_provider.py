@@ -8,8 +8,14 @@ from agent.prompts import build_security_prompt
 class GroqProvider(BaseLLMProvider):
     def __init__(self):
         # Automatically loads the key from your .env file
-        self.client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-        self.model = "openai/gpt-oss-20b"
+        api_key = os.getenv("GROQ_API_KEY")
+        if not api_key:
+            raise ValueError(
+                "GROQ_API_KEY is not set. Please set GROQ_API_KEY in your .env file or environment, "
+                "or set LLM_PROVIDER=mock (or use --mock) for offline analysis."
+            )
+        self.client = Groq(api_key=api_key)
+        self.model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
     def analyze_vulnerability(self, code_snippet: str, ast_finding: dict, rag_context: str) -> dict:
         prompt = build_security_prompt(code_snippet, ast_finding, rag_context)

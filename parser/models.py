@@ -49,6 +49,7 @@ class Finding:
             "source": self.source,
             "sink": self.sink,
             "cwe": self.cwe,
+            "cwe_id": self.cwe,  # Cross-compatibility with RAG retriever & agent
             "severity_hint": self.severity_hint,
             # 'context' provides immediate context for agent/analyzer.py
             "context": f"{self.cwe}: {self.category} detected at {self.sink}." if self.cwe else self.category,

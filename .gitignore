@@ -1,5 +1,23 @@
-.env 
-.venv
+# Environment variables and secrets
+.env
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python byte-code and caches
 __pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# IDE / Editor configuration
 .vscode/
+.idea/
+
+# Local test runs and generated reports
 test_code.py
+scanner_results.json
+ai_report.json
