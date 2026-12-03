@@ -1,0 +1,317 @@
+[
+  {
+    "id": "CWE-78-TP-01",
+    "file": "benchmarks/samples/cwe78_tp_01.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "os.system with string concatenation"
+  },
+  {
+    "id": "CWE-78-TP-02",
+    "file": "benchmarks/samples/cwe78_tp_02.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "os.popen with f-string"
+  },
+  {
+    "id": "CWE-78-TP-03",
+    "file": "benchmarks/samples/cwe78_tp_03.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "subprocess.run with shell=True and f-string"
+  },
+  {
+    "id": "CWE-78-TP-04",
+    "file": "benchmarks/samples/cwe78_tp_04.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "subprocess.Popen with shell=True and string concatenation"
+  },
+  {
+    "id": "CWE-78-TP-05",
+    "file": "benchmarks/samples/cwe78_tp_05.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "subprocess.call with shell=True and .format()"
+  },
+  {
+    "id": "CWE-78-FP-01",
+    "file": "benchmarks/samples/cwe78_fp_01.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "subprocess.run with list args and shell=False"
+  },
+  {
+    "id": "CWE-78-FP-02",
+    "file": "benchmarks/samples/cwe78_fp_02.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "subprocess.Popen with parameterized list args"
+  },
+  {
+    "id": "CWE-78-FP-03",
+    "file": "benchmarks/samples/cwe78_fp_03.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "subprocess.run with shell=True and shlex.quote"
+  },
+  {
+    "id": "CWE-78-FP-04",
+    "file": "benchmarks/samples/cwe78_fp_04.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "os.system with hardcoded constant string"
+  },
+  {
+    "id": "CWE-78-FP-05",
+    "file": "benchmarks/samples/cwe78_fp_05.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "subprocess.check_output with static list args"
+  },
+  {
+    "id": "CWE-78-FP-06",
+    "file": "benchmarks/samples/cwe78_fp_06.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "os.popen with hardcoded constant string"
+  },
+  {
+    "id": "CWE-78-FP-07",
+    "file": "benchmarks/samples/cwe78_fp_07.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "subprocess.call with static list and shell=False"
+  },
+  {
+    "id": "CWE-78-FP-08",
+    "file": "benchmarks/samples/cwe78_fp_08.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "subprocess.run with shell=True and hardcoded constant"
+  },
+  {
+    "id": "CWE-78-FP-09",
+    "file": "benchmarks/samples/cwe78_fp_09.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "subprocess.Popen with shell=True and shlex.quote"
+  },
+  {
+    "id": "CWE-78-FP-10",
+    "file": "benchmarks/samples/cwe78_fp_10.py",
+    "cwe_id": "CWE-78",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "subprocess.run with static list args and capture_output"
+  },
+  {
+    "id": "CWE-89-TP-01",
+    "file": "benchmarks/samples/cwe89_tp_01.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "cursor.execute with string concatenation"
+  },
+  {
+    "id": "CWE-89-TP-02",
+    "file": "benchmarks/samples/cwe89_tp_02.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "cursor.execute with f-string interpolation"
+  },
+  {
+    "id": "CWE-89-TP-03",
+    "file": "benchmarks/samples/cwe89_tp_03.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "cursor.execute with percent formatting"
+  },
+  {
+    "id": "CWE-89-TP-04",
+    "file": "benchmarks/samples/cwe89_tp_04.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "cursor.execute with LIKE string concatenation"
+  },
+  {
+    "id": "CWE-89-TP-05",
+    "file": "benchmarks/samples/cwe89_tp_05.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "conn.execute with multi-variable concatenation"
+  },
+  {
+    "id": "CWE-89-FP-01",
+    "file": "benchmarks/samples/cwe89_fp_01.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "Parameterized SQL query with ? placeholder"
+  },
+  {
+    "id": "CWE-89-FP-02",
+    "file": "benchmarks/samples/cwe89_fp_02.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "Parameterized SQL query with %s tuple"
+  },
+  {
+    "id": "CWE-89-FP-03",
+    "file": "benchmarks/samples/cwe89_fp_03.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "Parameterized SQL query with named binding"
+  },
+  {
+    "id": "CWE-89-FP-04",
+    "file": "benchmarks/samples/cwe89_fp_04.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "Parameterized executemany batch insert"
+  },
+  {
+    "id": "CWE-89-FP-05",
+    "file": "benchmarks/samples/cwe89_fp_05.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "Static SQL query without parameters"
+  },
+  {
+    "id": "CWE-89-FP-06",
+    "file": "benchmarks/samples/cwe89_fp_06.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "f-string table name validated against strict allowlist"
+  },
+  {
+    "id": "CWE-89-FP-07",
+    "file": "benchmarks/samples/cwe89_fp_07.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "Concatenation of pure constant SQL strings"
+  },
+  {
+    "id": "CWE-89-FP-08",
+    "file": "benchmarks/samples/cwe89_fp_08.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "SQL LIMIT formatted with explicit int() cast"
+  },
+  {
+    "id": "CWE-89-FP-09",
+    "file": "benchmarks/samples/cwe89_fp_09.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "f-string using hardcoded module-level constant"
+  },
+  {
+    "id": "CWE-89-FP-10",
+    "file": "benchmarks/samples/cwe89_fp_10.py",
+    "cwe_id": "CWE-89",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "Parameterized session lookup query"
+  },
+  {
+    "id": "CWE-94-TP-01",
+    "file": "benchmarks/samples/cwe94_tp_01.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "eval() on untrusted user expression"
+  },
+  {
+    "id": "CWE-94-TP-02",
+    "file": "benchmarks/samples/cwe94_tp_02.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "exec() on dynamic code string"
+  },
+  {
+    "id": "CWE-94-TP-03",
+    "file": "benchmarks/samples/cwe94_tp_03.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "eval() on formatted f-string expression"
+  },
+  {
+    "id": "CWE-94-TP-04",
+    "file": "benchmarks/samples/cwe94_tp_04.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "compile() followed by exec() on user script"
+  },
+  {
+    "id": "CWE-94-TP-05",
+    "file": "benchmarks/samples/cwe94_tp_05.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "TRUE_POSITIVE",
+    "pattern_description": "eval() on request payload"
+  },
+  {
+    "id": "CWE-94-FP-01",
+    "file": "benchmarks/samples/cwe94_fp_01.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "Safe ast.literal_eval on user data"
+  },
+  {
+    "id": "CWE-94-FP-02",
+    "file": "benchmarks/samples/cwe94_fp_02.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "Safe json.loads on payload"
+  },
+  {
+    "id": "CWE-94-FP-03",
+    "file": "benchmarks/samples/cwe94_fp_03.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "eval() on pure constant expression"
+  },
+  {
+    "id": "CWE-94-FP-04",
+    "file": "benchmarks/samples/cwe94_fp_04.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "Safe operator dispatch table lookup"
+  },
+  {
+    "id": "CWE-94-FP-05",
+    "file": "benchmarks/samples/cwe94_fp_05.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "eval() in mock test fixture with constant"
+  },
+  {
+    "id": "CWE-94-FP-06",
+    "file": "benchmarks/samples/cwe94_fp_06.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "eval() on pure constant dict literal"
+  },
+  {
+    "id": "CWE-94-FP-07",
+    "file": "benchmarks/samples/cwe94_fp_07.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "exec() on hardcoded no-op constant"
+  },
+  {
+    "id": "CWE-94-FP-08",
+    "file": "benchmarks/samples/cwe94_fp_08.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "Safe ast.literal_eval on list literal"
+  },
+  {
+    "id": "CWE-94-FP-09",
+    "file": "benchmarks/samples/cwe94_fp_09.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "Safe json.loads on config string"
+  },
+  {
+    "id": "CWE-94-FP-10",
+    "file": "benchmarks/samples/cwe94_fp_10.py",
+    "cwe_id": "CWE-94",
+    "ground_truth": "FALSE_POSITIVE",
+    "pattern_description": "eval() in unit test dummy fixture with constant"
+  }
+]
