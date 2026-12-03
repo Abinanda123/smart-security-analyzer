@@ -34,17 +34,26 @@ def retrieve_security_context(finding: dict, top_k: int = 3) -> list[dict]:
     """
     Given an AST finding dict, applies strict CWE metadata filtering
     and retrieves top matching remediation/vulnerability patterns.
+    Supports dictionary keys 'cwe_id' and 'cwe', 'sink', 'code', and 'category'.
     """
     records = _load_index()
-    cwe_id = finding.get("cwe_id")
+    cwe_id = finding.get("cwe_id") or finding.get("cwe")
 
-    # Filter candidates by target CWE
-    candidates = [r for r in records if r["cwe_id"] == cwe_id] if cwe_id else records
-    if not candidates:
-        candidates = records
+    # Filter candidates by target CWE (case-insensitive)
+    candidates = records
+    if cwe_id:
+        cwe_clean = str(cwe_id).strip().upper()
+        if not cwe_clean.startswith("CWE-") and cwe_clean.isdigit():
+            cwe_clean = f"CWE-{cwe_clean}"
+        matched = [r for r in records if r.get("cwe_id", "").upper() == cwe_clean]
+        if matched:
+            candidates = matched
 
     # Embed finding query text locally
     query_text = f"{finding.get('sink', '')} {finding.get('code', '')}".strip()
+    if not query_text:
+        query_text = f"{finding.get('category', '')} {finding.get('context', '')}".strip()
+
     query_vector = embed_query(query_text)
 
     # Compute similarity scores
@@ -59,13 +68,38 @@ def retrieve_security_context(finding: dict, top_k: int = 3) -> list[dict]:
     for score, r in scored[:top_k]:
         results.append({
             "score": round(score, 4),
-            "cwe_id": r["cwe_id"],
-            "source": r["source"],
-            "section_title": r["section_title"],
-            "pattern_type": r["pattern_type"],
-            "content": r["content"],
+            "cwe_id": r.get("cwe_id"),
+            "source": r.get("source"),
+            "section_title": r.get("section_title"),
+            "pattern_type": r.get("pattern_type"),
+            "content": r.get("content"),
         })
     return results
+
+
+def format_context_for_prompt(retrieved_chunks: list[dict] | str) -> str:
+    """
+    Formats retrieved RAG chunks into a structured, readable string
+    to inject into the agent prompt (build_security_prompt).
+    """
+    if not retrieved_chunks:
+        return "No specific security knowledge base context found."
+
+    if isinstance(retrieved_chunks, str):
+        return retrieved_chunks
+
+    formatted_sections = []
+    for idx, chunk in enumerate(retrieved_chunks, 1):
+        source = chunk.get("source", "Security KB")
+        section = chunk.get("section_title", "Context")
+        cwe = chunk.get("cwe_id", "General")
+        score = chunk.get("score")
+        score_info = f" (relevance: {score})" if score is not None else ""
+        content = chunk.get("content", "").strip()
+        formatted_sections.append(
+            f"--- Reference {idx}: {source} [{cwe}] - {section}{score_info} ---\n{content}"
+        )
+    return "\n\n".join(formatted_sections)
 
 
 if __name__ == "__main__":
