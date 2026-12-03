@@ -1,12 +1,21 @@
 """Unit tests for multi-provider BYOK factory and OpenAI-compatible provider."""
 
+import json
 import os
 import unittest
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import MagicMock, patch
 
 from agent.factory import LLMFactory
+from agent.provider_base import extract_retry_delay, is_rate_limit_error
+from agent.providers.groq_provider import (
+    DEFAULT_GROQ_MODEL,
+    FALLBACK_GROQ_MODEL,
+    GroqProvider,
+)
 from agent.providers.mock_provider import MockProvider
 from agent.providers.openai_compat_provider import OpenAICompatProvider, _strip_markdown_fences
+from rag.retriever import format_context_for_prompt
 
 
 class TestProviderFactory(unittest.TestCase):
@@ -48,6 +57,67 @@ class TestProviderFactory(unittest.TestCase):
     def test_strip_markdown_fences(self):
         fenced = '```json\n{"verdict": "TRUE_POSITIVE"}\n```'
         self.assertEqual(_strip_markdown_fences(fenced), '{"verdict": "TRUE_POSITIVE"}')
+
+    def test_groq_default_model_and_fallback_on_404(self):
+        class FakeNotFoundError(Exception):
+            status_code = 404
+
+        expected_payload = {
+            "verdict": "TRUE_POSITIVE",
+            "confidence": 0.9,
+            "severity": "HIGH",
+            "vulnerability": "Command Injection",
+            "cwe": "CWE-78",
+            "explanation": "Unsanitized input",
+            "recommendation": "Use subprocess with shell=False",
+        }
+
+        mock_response = SimpleNamespace(
+            choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps(expected_payload)))]
+        )
+        mock_client = MagicMock()
+        mock_client.chat.completions.create.side_effect = [
+            FakeNotFoundError("Error code: 404 - model_not_found"),
+            mock_response,
+        ]
+
+        with patch.dict(os.environ, {"GROQ_API_KEY": "gsk_test"}, clear=True):
+            with patch("agent.providers.groq_provider.Groq", return_value=mock_client):
+                provider = GroqProvider()
+                self.assertEqual(provider.model, DEFAULT_GROQ_MODEL)
+                result = provider.analyze_vulnerability("os.system(x)", {"code": "os.system(x)"}, "")
+                self.assertEqual(result["verdict"], "TRUE_POSITIVE")
+                self.assertEqual(provider.model, FALLBACK_GROQ_MODEL)
+                self.assertEqual(mock_client.chat.completions.create.call_count, 2)
+
+    def test_rate_limit_delay_extraction(self):
+        err = RuntimeError("Rate limit reached. Please try again in 16.71s.")
+        self.assertTrue(is_rate_limit_error(err))
+        self.assertAlmostEqual(extract_retry_delay(err), 17.71, places=2)
+
+        err_ms = RuntimeError("Please try again in 500ms")
+        self.assertAlmostEqual(extract_retry_delay(err_ms), 1.5, places=2)
+
+        self.assertAlmostEqual(
+            extract_retry_delay(RuntimeError("generic"), headers={"Retry-After": "12"}),
+            13.0,
+            places=2,
+        )
+
+    def test_format_context_truncates_to_900_chars(self):
+        long_text = "Sentence one is short. " + ("A" * 1200)
+        chunks = [
+            {
+                "source": "MITRE CWE",
+                "cwe_id": "CWE-78",
+                "section_title": "Description",
+                "score": 0.85,
+                "content": long_text,
+            }
+        ]
+        formatted = format_context_for_prompt(chunks)
+        body = formatted.split("\n", 1)[1]
+        self.assertLessEqual(len(body), 910)
 
 
 if __name__ == "__main__":

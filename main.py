@@ -82,8 +82,8 @@ def main():
     parser.add_argument(
         "--top-k",
         type=int,
-        default=3,
-        help="Number of relevant security knowledge chunks to retrieve per finding (default: 3)",
+        default=2,
+        help="Number of relevant security knowledge chunks to retrieve per finding (default: 2)",
     )
     parser.add_argument(
         "--mock",

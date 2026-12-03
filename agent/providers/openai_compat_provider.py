@@ -1,12 +1,18 @@
 # agent/providers/openai_compat_provider.py
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 from typing import Any, Dict, Optional
 
 from agent.prompts import build_security_prompt
-from agent.provider_base import BaseLLMProvider
+from agent.provider_base import (
+    MAX_RATE_LIMIT_RETRIES,
+    BaseLLMProvider,
+    extract_retry_delay,
+    is_rate_limit_error,
+)
 
 
 PROVIDER_DEFAULTS = {
@@ -112,25 +118,34 @@ class OpenAICompatProvider(BaseLLMProvider):
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
 
-        req = urllib.request.Request(
-            endpoint,
-            data=json.dumps(payload).encode("utf-8"),
-            headers=headers,
-            method="POST",
-        )
-
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as e:
-            err_body = e.read().decode("utf-8", errors="replace")
-            raise RuntimeError(
-                f"{self.provider_name} API error (HTTP {e.code}) at {endpoint}: {err_body}"
-            ) from e
-        except urllib.error.URLError as e:
-            raise RuntimeError(
-                f"Failed to connect to {self.provider_name} at {endpoint}: {e.reason}"
-            ) from e
-
-        raw_content = body["choices"][0]["message"]["content"]
-        return json.loads(_strip_markdown_fences(raw_content))
+        for attempt in range(1, MAX_RATE_LIMIT_RETRIES + 2):
+            req = urllib.request.Request(
+                endpoint,
+                data=json.dumps(payload).encode("utf-8"),
+                headers=headers,
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                raw_content = body["choices"][0]["message"]["content"]
+                return json.loads(_strip_markdown_fences(raw_content))
+            except urllib.error.HTTPError as e:
+                err_body = e.read().decode("utf-8", errors="replace")
+                if (e.code == 429 or is_rate_limit_error(e)) and attempt <= MAX_RATE_LIMIT_RETRIES:
+                    wait_sec = extract_retry_delay(
+                        RuntimeError(err_body), headers=e.headers
+                    )
+                    print(
+                        f"      [!] Rate limit hit, waiting {wait_sec:.1f}s before retry "
+                        f"({attempt}/{MAX_RATE_LIMIT_RETRIES})..."
+                    )
+                    time.sleep(wait_sec)
+                    continue
+                raise RuntimeError(
+                    f"{self.provider_name} API error (HTTP {e.code}) at {endpoint}: {err_body}"
+                ) from e
+            except urllib.error.URLError as e:
+                raise RuntimeError(
+                    f"Failed to connect to {self.provider_name} at {endpoint}: {e.reason}"
+                ) from e
