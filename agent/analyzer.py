@@ -7,9 +7,21 @@ from agent.factory import LLMFactory
 load_dotenv()
 
 class SecurityAgent:
-    def __init__(self, provider=None):
+    def __init__(
+        self,
+        provider=None,
+        provider_name: Optional[str] = None,
+        api_key: Optional[str] = None,
+        model: Optional[str] = None,
+        base_url: Optional[str] = None,
+    ):
         # Dynamically load LLM via the factory (or inject custom provider)
-        self.llm = provider or LLMFactory.get_provider()
+        self.llm = provider or LLMFactory.create_provider(
+            provider_name=provider_name,
+            api_key=api_key,
+            model=model,
+            base_url=base_url,
+        )
 
     def run_analysis(self, finding: dict, rag_results: Optional[Union[str, List[Dict[str, Any]]]] = None) -> dict:
         """

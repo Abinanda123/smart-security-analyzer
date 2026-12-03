@@ -6,6 +6,10 @@ from agent.provider_base import BaseLLMProvider
 class MockProvider(BaseLLMProvider):
     """Deterministic mock provider for offline verification and testing without external API keys."""
 
+    def __init__(self, api_key=None, model=None, base_url=None):
+        self.provider_name = "mock"
+        self.model = model or "deterministic-mock-v1"
+
     def analyze_vulnerability(self, code_snippet: str, ast_finding: dict, rag_context: str) -> Dict[str, Any]:
         finding_id = ast_finding.get("id") or ast_finding.get("finding_id", "VULN-UNKNOWN")
         file_path = ast_finding.get("file", "")
