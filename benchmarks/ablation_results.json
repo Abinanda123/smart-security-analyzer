@@ -1,0 +1,1308 @@
+{
+  "metadata": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "top_k": 2,
+    "total_samples": 45
+  },
+  "metrics": {
+    "ast_only": {
+      "samples": 45,
+      "tp": 15,
+      "fp": 14,
+      "tn": 16,
+      "fn": 0,
+      "precision": 0.5172,
+      "recall": 1.0,
+      "f1_score": 0.6818,
+      "fprr_percent": 0.0,
+      "avg_latency_seconds": 0.001
+    },
+    "ast_llm": {
+      "samples": 45,
+      "tp": 15,
+      "fp": 1,
+      "tn": 29,
+      "fn": 0,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1_score": 0.9677,
+      "fprr_percent": 92.86,
+      "avg_latency_seconds": 4.4419
+    },
+    "ast_rag_llm": {
+      "samples": 45,
+      "tp": 15,
+      "fp": 2,
+      "tn": 28,
+      "fn": 0,
+      "precision": 0.8824,
+      "recall": 1.0,
+      "f1_score": 0.9375,
+      "fprr_percent": 85.71,
+      "avg_latency_seconds": 7.1403
+    }
+  },
+  "per_sample": {
+    "ast_only": [
+      {
+        "id": "CWE-78-TP-01",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0033
+      },
+      {
+        "id": "CWE-78-TP-02",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0008
+      },
+      {
+        "id": "CWE-78-TP-03",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0014
+      },
+      {
+        "id": "CWE-78-TP-04",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0007
+      },
+      {
+        "id": "CWE-78-TP-05",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0006
+      },
+      {
+        "id": "CWE-78-FP-01",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0006
+      },
+      {
+        "id": "CWE-78-FP-02",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0005
+      },
+      {
+        "id": "CWE-78-FP-03",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0007
+      },
+      {
+        "id": "CWE-78-FP-04",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0012
+      },
+      {
+        "id": "CWE-78-FP-05",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0007
+      },
+      {
+        "id": "CWE-78-FP-06",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0008
+      },
+      {
+        "id": "CWE-78-FP-07",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0008
+      },
+      {
+        "id": "CWE-78-FP-08",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0011
+      },
+      {
+        "id": "CWE-78-FP-09",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0008
+      },
+      {
+        "id": "CWE-78-FP-10",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0012
+      },
+      {
+        "id": "CWE-89-TP-01",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0009
+      },
+      {
+        "id": "CWE-89-TP-02",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0007
+      },
+      {
+        "id": "CWE-89-TP-03",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0009
+      },
+      {
+        "id": "CWE-89-TP-04",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0015
+      },
+      {
+        "id": "CWE-89-TP-05",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0011
+      },
+      {
+        "id": "CWE-89-FP-01",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0025
+      },
+      {
+        "id": "CWE-89-FP-02",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0011
+      },
+      {
+        "id": "CWE-89-FP-03",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0014
+      },
+      {
+        "id": "CWE-89-FP-04",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0012
+      },
+      {
+        "id": "CWE-89-FP-05",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0013
+      },
+      {
+        "id": "CWE-89-FP-06",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0011
+      },
+      {
+        "id": "CWE-89-FP-07",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0007
+      },
+      {
+        "id": "CWE-89-FP-08",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.001
+      },
+      {
+        "id": "CWE-89-FP-09",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0012
+      },
+      {
+        "id": "CWE-89-FP-10",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0009
+      },
+      {
+        "id": "CWE-94-TP-01",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0019
+      },
+      {
+        "id": "CWE-94-TP-02",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0007
+      },
+      {
+        "id": "CWE-94-TP-03",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.001
+      },
+      {
+        "id": "CWE-94-TP-04",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.001
+      },
+      {
+        "id": "CWE-94-TP-05",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0006
+      },
+      {
+        "id": "CWE-94-FP-01",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0006
+      },
+      {
+        "id": "CWE-94-FP-02",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0007
+      },
+      {
+        "id": "CWE-94-FP-03",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.001
+      },
+      {
+        "id": "CWE-94-FP-04",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0012
+      },
+      {
+        "id": "CWE-94-FP-05",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.001
+      },
+      {
+        "id": "CWE-94-FP-06",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0009
+      },
+      {
+        "id": "CWE-94-FP-07",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0006
+      },
+      {
+        "id": "CWE-94-FP-08",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0007
+      },
+      {
+        "id": "CWE-94-FP-09",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0009
+      },
+      {
+        "id": "CWE-94-FP-10",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "latency_seconds": 0.0009
+      }
+    ],
+    "ast_llm": [
+      {
+        "id": "CWE-78-TP-01",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 1.0711
+      },
+      {
+        "id": "CWE-78-TP-02",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 0.8438
+      },
+      {
+        "id": "CWE-78-TP-03",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 0.9105
+      },
+      {
+        "id": "CWE-78-TP-04",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 0.7911
+      },
+      {
+        "id": "CWE-78-TP-05",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 0.6854
+      },
+      {
+        "id": "CWE-78-FP-01",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0013
+      },
+      {
+        "id": "CWE-78-FP-02",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.001
+      },
+      {
+        "id": "CWE-78-FP-03",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 1.2167
+      },
+      {
+        "id": "CWE-78-FP-04",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 0.8121
+      },
+      {
+        "id": "CWE-78-FP-05",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0013
+      },
+      {
+        "id": "CWE-78-FP-06",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 3.8837
+      },
+      {
+        "id": "CWE-78-FP-07",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0011
+      },
+      {
+        "id": "CWE-78-FP-08",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 10.5211
+      },
+      {
+        "id": "CWE-78-FP-09",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 9.7189
+      },
+      {
+        "id": "CWE-78-FP-10",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.001
+      },
+      {
+        "id": "CWE-89-TP-01",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 10.9704
+      },
+      {
+        "id": "CWE-89-TP-02",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 5.8357
+      },
+      {
+        "id": "CWE-89-TP-03",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 9.9927
+      },
+      {
+        "id": "CWE-89-TP-04",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 9.2141
+      },
+      {
+        "id": "CWE-89-TP-05",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 8.9423
+      },
+      {
+        "id": "CWE-89-FP-01",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0016
+      },
+      {
+        "id": "CWE-89-FP-02",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0007
+      },
+      {
+        "id": "CWE-89-FP-03",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0009
+      },
+      {
+        "id": "CWE-89-FP-04",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0006
+      },
+      {
+        "id": "CWE-89-FP-05",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.001
+      },
+      {
+        "id": "CWE-89-FP-06",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 10.6076
+      },
+      {
+        "id": "CWE-89-FP-07",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 11.1547
+      },
+      {
+        "id": "CWE-89-FP-08",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 9.7194
+      },
+      {
+        "id": "CWE-89-FP-09",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 13.4635
+      },
+      {
+        "id": "CWE-89-FP-10",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0013
+      },
+      {
+        "id": "CWE-94-TP-01",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 10.3328
+      },
+      {
+        "id": "CWE-94-TP-02",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 9.1453
+      },
+      {
+        "id": "CWE-94-TP-03",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 8.0343
+      },
+      {
+        "id": "CWE-94-TP-04",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 8.9884
+      },
+      {
+        "id": "CWE-94-TP-05",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 8.4022
+      },
+      {
+        "id": "CWE-94-FP-01",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.001
+      },
+      {
+        "id": "CWE-94-FP-02",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0009
+      },
+      {
+        "id": "CWE-94-FP-03",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 2.9277
+      },
+      {
+        "id": "CWE-94-FP-04",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0018
+      },
+      {
+        "id": "CWE-94-FP-05",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 9.1977
+      },
+      {
+        "id": "CWE-94-FP-06",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 6.8669
+      },
+      {
+        "id": "CWE-94-FP-07",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 8.4798
+      },
+      {
+        "id": "CWE-94-FP-08",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0008
+      },
+      {
+        "id": "CWE-94-FP-09",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0007
+      },
+      {
+        "id": "CWE-94-FP-10",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 7.1399
+      }
+    ],
+    "ast_rag_llm": [
+      {
+        "id": "CWE-78-TP-01",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 11.0358
+      },
+      {
+        "id": "CWE-78-TP-02",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 12.2257
+      },
+      {
+        "id": "CWE-78-TP-03",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 8.9695
+      },
+      {
+        "id": "CWE-78-TP-04",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 14.0869
+      },
+      {
+        "id": "CWE-78-TP-05",
+        "cwe_id": "CWE-78",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 11.0539
+      },
+      {
+        "id": "CWE-78-FP-01",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0015
+      },
+      {
+        "id": "CWE-78-FP-02",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0012
+      },
+      {
+        "id": "CWE-78-FP-03",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 10.4564
+      },
+      {
+        "id": "CWE-78-FP-04",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 11.2738
+      },
+      {
+        "id": "CWE-78-FP-05",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0012
+      },
+      {
+        "id": "CWE-78-FP-06",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 12.1094
+      },
+      {
+        "id": "CWE-78-FP-07",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0011
+      },
+      {
+        "id": "CWE-78-FP-08",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 6.0384
+      },
+      {
+        "id": "CWE-78-FP-09",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 16.233
+      },
+      {
+        "id": "CWE-78-FP-10",
+        "cwe_id": "CWE-78",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0011
+      },
+      {
+        "id": "CWE-89-TP-01",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 9.1365
+      },
+      {
+        "id": "CWE-89-TP-02",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 10.1877
+      },
+      {
+        "id": "CWE-89-TP-03",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 9.8368
+      },
+      {
+        "id": "CWE-89-TP-04",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 13.2139
+      },
+      {
+        "id": "CWE-89-TP-05",
+        "cwe_id": "CWE-89",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 10.2291
+      },
+      {
+        "id": "CWE-89-FP-01",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0013
+      },
+      {
+        "id": "CWE-89-FP-02",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0013
+      },
+      {
+        "id": "CWE-89-FP-03",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0009
+      },
+      {
+        "id": "CWE-89-FP-04",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0008
+      },
+      {
+        "id": "CWE-89-FP-05",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0008
+      },
+      {
+        "id": "CWE-89-FP-06",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 13.2884
+      },
+      {
+        "id": "CWE-89-FP-07",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 11.9471
+      },
+      {
+        "id": "CWE-89-FP-08",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 8.2866
+      },
+      {
+        "id": "CWE-89-FP-09",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 12.5767
+      },
+      {
+        "id": "CWE-89-FP-10",
+        "cwe_id": "CWE-89",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0013
+      },
+      {
+        "id": "CWE-94-TP-01",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 15.1801
+      },
+      {
+        "id": "CWE-94-TP-02",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 6.9779
+      },
+      {
+        "id": "CWE-94-TP-03",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 11.2231
+      },
+      {
+        "id": "CWE-94-TP-04",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 9.7473
+      },
+      {
+        "id": "CWE-94-TP-05",
+        "cwe_id": "CWE-94",
+        "ground_truth": "TRUE_POSITIVE",
+        "prediction": "TRUE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "TRUE_POSITIVE"
+        ],
+        "latency_seconds": 11.9709
+      },
+      {
+        "id": "CWE-94-FP-01",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0014
+      },
+      {
+        "id": "CWE-94-FP-02",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.001
+      },
+      {
+        "id": "CWE-94-FP-03",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 10.0401
+      },
+      {
+        "id": "CWE-94-FP-04",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0014
+      },
+      {
+        "id": "CWE-94-FP-05",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 10.9719
+      },
+      {
+        "id": "CWE-94-FP-06",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 10.074
+      },
+      {
+        "id": "CWE-94-FP-07",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 7.2423
+      },
+      {
+        "id": "CWE-94-FP-08",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0012
+      },
+      {
+        "id": "CWE-94-FP-09",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 0,
+        "latency_seconds": 0.0007
+      },
+      {
+        "id": "CWE-94-FP-10",
+        "cwe_id": "CWE-94",
+        "ground_truth": "FALSE_POSITIVE",
+        "prediction": "FALSE_POSITIVE",
+        "ast_findings_count": 1,
+        "verdicts": [
+          "FALSE_POSITIVE"
+        ],
+        "latency_seconds": 15.6801
+      }
+    ]
+  }
+}

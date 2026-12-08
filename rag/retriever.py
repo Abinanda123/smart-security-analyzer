@@ -77,16 +77,38 @@ def retrieve_security_context(finding: dict, top_k: int = 3) -> list[dict]:
     return results
 
 
-def format_context_for_prompt(retrieved_chunks: list[dict] | str) -> str:
+def _truncate_text(text: str, max_chars: int = 900) -> str:
+    """Truncate text cleanly to max_chars, preserving sentence boundaries where possible."""
+    text = text.strip()
+    if len(text) <= max_chars:
+        return text
+
+    snippet = text[:max_chars]
+    # Prefer ending at a sentence boundary in the second half of the snippet
+    min_cut = max_chars // 2
+    for sep in (". ", "! ", "? ", "\n"):
+        idx = snippet.rfind(sep)
+        if idx >= min_cut:
+            return snippet[: idx + 1].strip() + " [...]"
+
+    # Fall back to word boundary
+    space_idx = snippet.rfind(" ")
+    if space_idx >= min_cut:
+        return snippet[:space_idx].strip() + "..."
+    return snippet.strip() + "..."
+
+
+def format_context_for_prompt(retrieved_chunks: list[dict] | str, max_chars: int = 900) -> str:
     """
     Formats retrieved RAG chunks into a structured, readable string
     to inject into the agent prompt (build_security_prompt).
+    Truncates each chunk's content to max_chars to stay within LLM TPM limits.
     """
     if not retrieved_chunks:
         return "No specific security knowledge base context found."
 
     if isinstance(retrieved_chunks, str):
-        return retrieved_chunks
+        return _truncate_text(retrieved_chunks, max_chars=max_chars)
 
     formatted_sections = []
     for idx, chunk in enumerate(retrieved_chunks, 1):
@@ -95,7 +117,7 @@ def format_context_for_prompt(retrieved_chunks: list[dict] | str) -> str:
         cwe = chunk.get("cwe_id", "General")
         score = chunk.get("score")
         score_info = f" (relevance: {score})" if score is not None else ""
-        content = chunk.get("content", "").strip()
+        content = _truncate_text(chunk.get("content", ""), max_chars=max_chars)
         formatted_sections.append(
             f"--- Reference {idx}: {source} [{cwe}] - {section}{score_info} ---\n{content}"
         )
